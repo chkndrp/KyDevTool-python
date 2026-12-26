@@ -6,6 +6,7 @@ on:
       - '**/*.py'
       - ".pylintrc"
       - ".github/workflows/pylint.yml"
+      - "requirements.txt"
   pull_request:
 
 permissions:
@@ -17,7 +18,7 @@ concurrency:
 
 jobs:
   pylint:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-slim
     timeout-minutes: 5
     steps:
       - name: Checkout repository
@@ -29,7 +30,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: python -m pip install pylint
+        run: python -m pip install -r requirements.txt pylint
 
       - name: Run Pylint
         env:
