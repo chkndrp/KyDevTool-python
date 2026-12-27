@@ -8,6 +8,11 @@ on:
       - ".github/workflows/pylint.yml"
       - "requirements.txt"
   pull_request:
+    paths:
+      - '**/*.py'
+      - ".pylintrc"
+      - ".github/workflows/pylint.yml"
+      - "requirements.txt"
 
 permissions:
   contents: read
@@ -35,4 +40,4 @@ jobs:
       - name: Run Pylint
         env:
           PYTHONPATH: .
-        run: python -m pylint src gui.py
+        run: python -m pylint .
